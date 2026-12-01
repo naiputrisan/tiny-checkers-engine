@@ -102,11 +102,11 @@ def sr(om,ok,fm,fk,side,dep,al,be,ply,ncp):
 def choose(g):
  global nd
  bd,s2,n2=g['position'].split();side=0 if s2=='b' else 1;ncp=int(n2)
- z=[0,0,0,0]
+ q=[0,0,0,0]
  for i,ch in enumerate(bd):
   j='bBwW'.find(ch)
-  if j+1:z[j]|=1<<i
- bm,bk,wm,wk=z;legal=g['legal_moves']
+  if j+1:q[j]|=1<<i
+ bm,bk,wm,wk=q;legal=g['legal_moves']
  if len(legal)==1:return legal[0]
  om,ok,fm,fk=(bm,bk,wm,wk)if side==0 else(wm,wk,bm,bk)
  nd=0;dep=2;bst=gen(om,ok,fm,fk,side)[0][0]
