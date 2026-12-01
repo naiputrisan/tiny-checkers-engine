@@ -17,8 +17,8 @@ def ps(x,t):
  return s
 def ev(om,ok,fm,fk,side):
  s=ps(om,A)+ps(ok,B)-ps(fm,A2)-ps(fk,B2);e=~(om|ok|fm|fk)&M
- fw,od=(AD[:2],AD[2:])if side==0 else(AD[2:],AD[:2])
- return s+3*(((fw[0](om|ok)|fw[1](om|ok))&e).bit_count()-((od[0](fm|fk)|od[1](fm|fk))&e).bit_count())
+ fw,oe=(AD[:2],AD[2:])if side==0 else(AD[2:],AD[:2])
+ return s+3*(((fw[0](om|ok)|fw[1](om|ok))&e).bit_count()-((oe[0](fm|fk)|oe[1](fm|fk))&e).bit_count())
 def jc(om,ok,fm,fk,p,kg,ds,cr,pa,res):
  occ=om|ok|fm|fk
  for d in ds:
